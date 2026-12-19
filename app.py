@@ -1,19 +1,23 @@
 from flask import Flask, render_template, request, redirect, url_for, flash
 import mysql.connector
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 app = Flask(__name__)
-app.secret_key = "college_dbms_secret"
+app.secret_key = os.environ["SECRET_KEY"]
+
 # -------------------------------------------------
 # MYSQL CONNECTION
 # -------------------------------------------------
 
 connection = mysql.connector.connect(
-    host='localhost',
-    user='root',
-    password='ashwin123',
-    database='college_db'
+    host=os.environ["DB_HOST"],
+    user=os.environ["DB_USER"],
+    password=os.environ["DB_PASSWORD"],
+    database=os.environ["DB_NAME"]
 )
-
 # -------------------------------------------------
 # DASHBOARD
 # -------------------------------------------------
