@@ -1,85 +1,60 @@
-# 🎓 Centralized College Database Management System
+# Centralized College Database Management System
 
-A modern and responsive College Database Management System developed using **Flask**, **MySQL**, **HTML**, **CSS**, **Bootstrap**, and **JavaScript**.
+A web-based database management system designed to centralize and manage student, instructor, department, course and enrollment records.
 
-This project helps manage:
+Built using Flask and MySQL, the application provides a responsive dashboard for managing academic data while demonstrating relational database design, SQL operations and referential integrity.
 
-- Students
-- Instructors
-- Courses
-- Enrollment Records
+## Features
 
-through a clean web-based dashboard with CRUD operations and relational database integration.
+- Dashboard displaying key academic statistics.
+- Student record management with search functionality.
+- Instructor management with department associations.
+- Course management with instructor and department assignments.
+- Student enrollment and course allocation.
+- Dynamic search and filtering.
+- Responsive interface with sidebar navigation.
+- Relational database integration using primary and foreign keys.
 
----
+## Tech Stack
 
-# 🚀 Features
+| Component | Technology |
+|---|---|
+| Frontend | HTML5, CSS3, Bootstrap 5, JavaScript |
+| Backend | Python, Flask |
+| Database | MySQL |
+| Template Engine | Jinja2 |
+| Database Connector | MySQL Connector/Python |
 
-## 📊 Dashboard
-- Institutional overview
-- Total counts for:
-  - Students
-  - Courses
-  - Instructors
-  - Departments
+## Database Design
 
----
+The database consists of five interconnected tables:
 
-## 👨‍🎓 Student Management
-- Add students
-- Delete students
-- Search students instantly
-- View student records
+| Table | Description |
+|---|---|
+| Department | Stores department information |
+| Student | Maintains student records |
+| Instructor | Stores instructor details and department associations |
+| Courses | Maintains course details and instructor assignments |
+| Enrollment | Manages student-course relationships |
 
----
+The Enrollment table establishes a many-to-many relationship between students and courses using foreign keys.
 
-## 👨‍🏫 Instructor Management
-- Add instructors
-- Delete instructors
-- Department dropdown selection
-- Search instructors
+### Database Concepts Implemented
 
----
+- Primary and foreign keys
+- Relational database design
+- SQL queries and JOIN operations
+- Data insertion, retrieval and deletion
+- Many-to-many relationships
+- Referential integrity
 
-## 📚 Course Management
-- Add courses
-- Delete courses
-- Instructor dropdown selection
-- Department dropdown selection
-- Search courses
+## Project Structure
 
----
-
-## 📝 Enrollment Management
-- Enroll students into courses
-- Delete enrollment records
-- Student & course dropdowns
-- Many-to-many relationship implementation
-
----
-
-# 🛠️ Technologies Used
-
-
-1. Flask ( Backend Framework )
-2. MySQL ( Database )
-3. HTML5 ( Structure ) 
-4. CSS3 ( Styling )
-5. Bootstrap 5 ( Responsive UI )
-6. JavaScript ( Search Functionality )
-7. Jinja2 ( Template Rendering )
-
----
-
-# 🗂️ Project Structure
-
-```bash
-Centralized-College-Database/
-│
+```text
+Centalized-College-Database/
 ├── static/
 │   ├── style.css
 │   └── script.js
-│
 ├── templates/
 │   ├── base.html
 │   ├── index.html
@@ -88,153 +63,50 @@ Centralized-College-Database/
 │   ├── courses.html
 │   ├── enrollment.html
 │   └── add_student.html
-│
 ├── app.py
 ├── database.sql
 ├── README.md
 └── .gitignore
 ```
 
----
+## Installation and Setup
 
-# 🧩 Database Design
-
-## Tables Used
-
-### 1. Department
-Stores department information.
-
-### 2. Student
-Stores student details.
-
-### 3. Instructor
-Stores instructor details.
-
-### 4. Courses
-Stores course information.
-
-### 5. Enrollment
-Implements many-to-many relationship between:
-- students
-- courses
-
-using foreign keys.
-
----
-
-# 🔑 DBMS Concepts Implemented
-
-- Primary Key
-- Foreign Key
-- CRUD Operations
-- Relational Database
-- Many-to-Many Relationship
-- SQL Queries
-- JOIN Operations
-- Referential Integrity
-
----
-
-# ⚙️ Installation & Setup
-
-## 1️⃣ Clone Repository
+### 1. Clone the repository
 
 ```bash
-git clone https://github.com/rajpashwin-13/Centralized-College-Database.git
+git clone https://github.com/rajpashwin-13/Centalized-College-Database.git
+cd Centalized-College-Database
 ```
 
----
-
-## 2️⃣ Open Project
-
-```bash
-cd Centralized-College-Database
-```
-
----
-
-## 3️⃣ Install Dependencies
+### 2. Install dependencies
 
 ```bash
 pip install flask mysql-connector-python
 ```
 
----
+### 3. Configure the database
 
-## 4️⃣ Import Database
+- Ensure MySQL Server is installed and running.
+- Open MySQL Workbench and execute the `database.sql` file.
+- Configure the database connection credentials in `app.py` according to your local MySQL setup.
 
-Open MySQL Workbench and run:
-
-```sql
-database.sql
-```
-
----
-
-## 5️⃣ Run Flask App
+### 4. Run the application
 
 ```bash
 python app.py
 ```
 
----
+### 5. Access the application
 
-## 6️⃣ Open Browser
+Open the following URL in your browser:
 
-```bash
 http://127.0.0.1:5000
-```
 
----
-
-# 💡 Key Functionalities
-
-✅ Responsive dashboard UI  
-✅ Sidebar navigation  
-✅ Flash messages  
-✅ Search filtering  
-✅ Dropdown-based forms  
-✅ Relational database integration  
-✅ CRUD functionality  
-
----
-
-# 📷 Screenshots
-
-## Dashboard
-
-
-
-## Student Management
-
-
-## Instructor Management
-
-
-
-## Course Management
-
-
-
-## Enrollment Management
-
-
-
----
-
-# 👨‍💻 Developed By
+## Contributors
 
 - Ashwin Raj P
 - Adithya N Poojari
 - Ashin K
 - Arjun Bhaskar
 
-
-A J Institute of Engineering and Technology  
-Department of CSE (AI & ML)
-
----
-
-# 📄 License
-
-This project is developed for educational and academic purposes.
+Developed as an academic mini project at A J Institute of Engineering and Technology, Department of Computer Science and Engineering (Artificial Intelligence and Machine Learning).
