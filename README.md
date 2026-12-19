@@ -86,9 +86,10 @@ pip install flask mysql-connector-python
 
 ### 3. Configure the database
 
-- Ensure MySQL Server is installed and running.
-- Open MySQL Workbench and execute the `database.sql` file.
-- Configure the database connection credentials in `app.py` according to your local MySQL setup.
+- Ensure MySQL Server is running.
+- Execute `database.sql` in MySQL Workbench.
+- Copy `.env.example` to `.env`.
+- Configure your MySQL credentials and generate a Flask secret key.
 
 ### 4. Run the application
 
