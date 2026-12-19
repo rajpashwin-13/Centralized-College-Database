@@ -39,6 +39,54 @@ The database consists of five interconnected tables:
 
 The Enrollment table establishes a many-to-many relationship between students and courses using foreign keys.
 
+### Entity Relationship Diagram
+
+```mermaid
+erDiagram
+    DEPARTMENT |o..o{ INSTRUCTOR : has
+    DEPARTMENT |o..o{ COURSES : offers
+    INSTRUCTOR |o..o{ COURSES : teaches
+    STUDENT ||--o{ ENROLLMENT : registers
+    COURSES ||--o{ ENROLLMENT : includes
+
+    DEPARTMENT {
+        INT department_id PK
+        VARCHAR department_name
+    }
+
+    STUDENT {
+        INT student_id PK
+        VARCHAR student_name
+        INT year
+        INT age
+        VARCHAR address
+    }
+
+    INSTRUCTOR {
+        INT instructor_id PK
+        VARCHAR instructor_name
+        INT department_id FK
+    }
+
+    COURSES {
+        INT course_id PK
+        VARCHAR course_name
+        INT department_id FK
+        INT instructor_id FK
+        INT course_duration
+    }
+
+    ENROLLMENT {
+        INT student_id PK, FK
+        INT course_id PK, FK
+    }
+```
+
+The Enrollment entity uses a composite primary key consisting of
+`student_id` and `course_id` to implement a many-to-many relationship
+between students and courses while preventing duplicate enrollments.
+
+
 ### Database Concepts Implemented
 
 - Primary and foreign keys
