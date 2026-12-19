@@ -24,6 +24,7 @@ Built using Flask and MySQL, the application provides a responsive dashboard for
 | Database | MySQL |
 | Template Engine | Jinja2 |
 | Database Connector | MySQL Connector/Python |
+| Environment Configuration | Python-dotenv |
 
 ## Database Design
 
@@ -82,14 +83,12 @@ erDiagram
     }
 ```
 
-The Enrollment entity uses a composite primary key consisting of
-`student_id` and `course_id` to implement a many-to-many relationship
-between students and courses while preventing duplicate enrollments.
-
+The Enrollment entity uses a composite primary key consisting of `student_id` and `course_id` to implement a many-to-many relationship between students and courses while preventing duplicate enrollments.
 
 ### Database Concepts Implemented
 
 - Primary and foreign keys
+- Composite primary keys
 - Relational database design
 - SQL queries and JOIN operations
 - Data insertion, retrieval and deletion
@@ -99,7 +98,13 @@ between students and courses while preventing duplicate enrollments.
 ## Project Structure
 
 ```text
-Centalized-College-Database/
+Centralized-College-Database/
+├── screenshots/
+│   ├── dashboard.png
+│   ├── student_management.png
+│   ├── instructor_management.png
+│   ├── course_management.png
+│   └── enrollment_management.png
 ├── static/
 │   ├── style.css
 │   └── script.js
@@ -111,33 +116,60 @@ Centalized-College-Database/
 │   ├── courses.html
 │   ├── enrollment.html
 │   └── add_student.html
+├── .env.example
+├── .gitignore
 ├── app.py
 ├── database.sql
-├── README.md
-└── .gitignore
+├── requirements.txt
+└── README.md
 ```
 
 ## Installation and Setup
+
+### Prerequisites
+
+- Python 3
+- MySQL Server
+- Git
 
 ### 1. Clone the repository
 
 ```bash
 git clone https://github.com/rajpashwin-13/Centralized-College-Database.git
-cd Centalized-College-Database
+cd Centralized-College-Database
 ```
 
 ### 2. Install dependencies
 
 ```bash
-pip install flask mysql-connector-python
+pip install -r requirements.txt
 ```
 
 ### 3. Configure the database
 
-- Ensure MySQL Server is running.
-- Execute `database.sql` in MySQL Workbench.
-- Copy `.env.example` to `.env`.
-- Configure your MySQL credentials and generate a Flask secret key.
+- Ensure MySQL Server is installed and running.
+- Open MySQL Workbench and execute `database.sql` to create and populate the database.
+- Create a `.env` file using `.env.example` as a template.
+
+Configure the following environment variables:
+
+```env
+DB_HOST=localhost
+DB_USER=your_mysql_username
+DB_PASSWORD=your_mysql_password
+DB_NAME=college_db
+SECRET_KEY=your_generated_secret_key
+```
+
+Generate a Flask secret key using:
+
+```bash
+python -c "import secrets; print(secrets.token_hex(32))"
+```
+
+Copy the generated key into the `SECRET_KEY` field in `.env`.
+
+The `.env` file is excluded from version control to protect database credentials and application secrets.
 
 ### 4. Run the application
 
@@ -154,23 +186,28 @@ http://127.0.0.1:5000
 ## Application Screenshots
 
 ### Dashboard
+
 ![Dashboard](screenshots/dashboard.png)
 
 ### Student Management
+
 ![Student Management](screenshots/student_management.png)
 
 ### Instructor Management
+
 ![Instructor Management](screenshots/instructor_management.png)
 
 ### Course Management
+
 ![Course Management](screenshots/course_management.png)
 
 ### Enrollment Management
+
 ![Enrollment Management](screenshots/enrollment_management.png)
 
 ## Contributors
 
-- Ashwin Raj P - Team Lead
+- Ashwin Raj P — Team Lead
 - Aditya N Poojari
 - Ashin K
 - Arjun Bhaskar
