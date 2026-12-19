@@ -74,7 +74,7 @@ Centalized-College-Database/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/rajpashwin-13/Centalized-College-Database.git
+git clone https://github.com/rajpashwin-13/Centralized-College-Database.git
 cd Centalized-College-Database
 ```
 
