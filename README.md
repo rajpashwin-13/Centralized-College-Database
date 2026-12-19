@@ -102,10 +102,27 @@ Open the following URL in your browser:
 
 http://127.0.0.1:5000
 
+## Application Screenshots
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Student Management
+![Student Management](screenshots/student_management.png)
+
+### Instructor Management
+![Instructor Management](screenshots/instructor_management.png)
+
+### Course Management
+![Course Management](screenshots/course_management.png)
+
+### Enrollment Management
+![Enrollment Management](screenshots/enrollment_management.png)
+
 ## Contributors
 
-- Ashwin Raj P
-- Adithya N Poojari
+- Ashwin Raj P - Team Lead
+- Aditya N Poojari
 - Ashin K
 - Arjun Bhaskar
 
